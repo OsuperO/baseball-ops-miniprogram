@@ -1,0 +1,66 @@
+<view class="container">
+  <!-- 顶部绿色背景 -->
+  <view class="header-section">
+    <view class="greeting-box">
+      <view class="title">球队OPS</view>
+      <view class="subtitle">全队 OPS 记录与排名</view>
+    </view>
+  </view>
+
+  <!-- 底部白色面板 -->
+  <view class="white-panel">
+    <button class="add-btn" bindtap="openModal">＋ 录入球员数据</button>
+
+    <view class="player-list">
+      <view class="list-header" wx:if="{{teamList.length > 0}}">
+        <text class="col-rank">排名</text>
+        <text class="col-name">姓名</text>
+        <text class="col-ops">OPS</text>
+        <text class="col-act">操作</text>
+      </view>
+      <view class="player-item" wx:for="{{teamList}}" wx:key="id">
+        <text class="col-rank">{{index + 1}}</text>
+        <text class="col-name">{{item.name}}</text>
+        <view class="col-ops">
+          <view class="ops-val">{{item.ops}}</view>
+          <view class="ops-sub">{{item.obp}} / {{item.slg}}</view>
+        </view>
+        <view class="col-act">
+          <text class="edit-text" bindtap="editPlayer" data-id="{{item.id}}">编辑</text>
+          <text class="del-text" bindtap="deletePlayer" data-id="{{item.id}}">删除</text>
+        </view>
+      </view>
+      <view class="empty-tip" wx:if="{{teamList.length === 0}}">暂无数据，请点击上方按钮录入球员</view>
+    </view>
+
+    <!-- ================= 底部导出功能区 ================= -->
+    <view class="export-section" wx:if="{{teamList.length > 0}}">
+      <view class="export-title">数据导出</view>
+      <button class="btn-export-excel" bindtap="exportToExcel">📊 一键复制为 Excel 表格</button>
+      <view class="export-tip">点击复制后，直接在微信发给文件传输助手，或打开 Excel 粘贴即可生成完美表格。需要图片请直接手机长截图。</view>
+    </view>
+
+  </view> <!-- white-panel 结束 -->
+
+  <!-- 弹窗部分 -->
+  <view class="modal-mask" wx:if="{{showModal}}">
+    <view class="modal-content">
+      <view class="modal-title">{{editingId ? '编辑球员数据' : '录入新球员'}}</view>
+      <scroll-view scroll-y class="modal-scroll">
+        <view class="input-group">
+          <text class="label">球员姓名:</text>
+          <input type="text" data-form="playerForm" data-field="name" bindinput="handleInput" placeholder="输入姓名" value="{{playerForm.name}}" />
+        </view>
+        <view class="input-group" wx:for="{{fields}}" wx:key="field">
+          <text class="label">{{item.label}}:</text>
+          <input type="{{item.type}}" data-form="playerForm" data-field="{{item.field}}" bindinput="handleInput" placeholder="{{item.placeholder}}" value="{{playerForm[item.field] === 0 ? '' : playerForm[item.field]}}" />
+        </view>
+        <view class="error-msg" wx:if="{{playerForm.error}}">{{playerForm.error}}</view>
+      </scroll-view>
+      <view class="modal-btns">
+        <button class="btn-cancel" bindtap="closeModal">取消</button>
+        <button class="btn-save" bindtap="savePlayer">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

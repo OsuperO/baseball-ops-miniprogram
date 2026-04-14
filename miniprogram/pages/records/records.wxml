@@ -1,0 +1,85 @@
+<view class="container">
+  <view class="header-section">
+    <view class="greeting-box">
+      <view class="title">比赛记录</view>
+      <view class="subtitle">记录逐打席结果，生成比赛流水</view>
+    </view>
+  </view>
+
+  <view class="white-panel">
+    
+    <view class="record-form">
+      <view class="form-title">新增打席</view>
+      
+      <view class="input-row">
+        <text class="label">局数:</text>
+        <view class="inning-selector">
+          <input type="number" placeholder="第几局" bindinput="inputInningNum" value="{{inningNum}}" />
+          <view class="half-toggle">
+            <view class="half-btn {{inningHalf === '上' ? 'active' : ''}}" bindtap="toggleHalf" data-half="上">上</view>
+            <view class="half-btn {{inningHalf === '下' ? 'active' : ''}}" bindtap="toggleHalf" data-half="下">下</view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- ================= 新增：棒次与击球员同行 ================= -->
+      <view class="input-row">
+        <text class="label">击球员:</text>
+        <view class="batter-inputs">
+          <input type="number" class="order-input" placeholder="棒次" bindinput="inputBatOrder" value="{{batOrder}}" />
+          <input type="text" class="name-input" placeholder="输入姓名或背号" bindinput="inputBatter" value="{{batter}}" />
+        </view>
+      </view>
+
+      <view class="input-row result-row">
+        <text class="label">打击结果:</text>
+        <view class="result-grid">
+          <view class="result-btn {{selectedResult === item.code ? 'active' : ''}}" 
+                wx:for="{{resultOptions}}" wx:key="code" bindtap="selectResult" data-code="{{item.code}}">
+            {{item.name}}
+          </view>
+        </view>
+      </view>
+      
+      <view class="error-msg" wx:if="{{errorMsg}}">{{errorMsg}}</view>
+      <button class="btn-save" bindtap="addRecord">保存</button>
+    </view>
+
+    <!-- 流水区 -->
+    <view class="record-history">
+      <view class="history-title">比赛记录</view>
+      
+      <view class="history-list" wx:if="{{records.length > 0}}">
+        <view class="history-item" wx:for="{{records}}" wx:key="id">
+          <view class="item-left">
+            <text class="inning-tag">{{item.inning}}</text>
+            <!-- ================= 显示：棒次 + 名字 ================= -->
+            <text class="batter-name">{{item.batOrder ? item.batOrder+'棒 ' : ''}}{{item.batter}}</text>
+          </view>
+          <view class="item-center">
+            <view class="classic-record text-{{item.type}}">
+              <text class="record-desc">{{item.resultName}}</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <text class="del-btn" bindtap="deleteRecord" data-id="{{item.id}}">删除</text>
+          </view>
+        </view>
+      </view>
+      <view class="empty-tip" wx:else>暂无记录</view>
+    </view>
+
+    <!-- ================= 新增：导出功能区 ================= -->
+    <view class="export-section" wx:if="{{records.length > 0}}">
+      <view class="export-title">数据导出</view>
+      <button class="btn-export-excel" bindtap="exportToExcel">📊 一键复制为 Excel 表格</button>
+      <view class="export-tip">直接发给文件传输助手，或打开 Excel 粘贴即可生成表格。</view>
+    </view>
+  </view>
+
+    <!-- 返回顶部按钮：通过 wx:if 或 hidden 控制它在页面滚动到一定距离才显示 -->
+    <view class="back-to-top" bindtap="scrollToTop" wx:if="{{showBackToTop}}">
+    <text class="top-icon">↑</text>
+  </view>
+</view>
+

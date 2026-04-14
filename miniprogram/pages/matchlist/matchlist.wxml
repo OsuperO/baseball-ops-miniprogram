@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="header-section">
+    <view class="greeting-box">
+      <view class="title">我的比赛</view>
+      <view class="subtitle">管理并查看所有的比赛数据</view>
+    </view>
+  </view>
+
+  <view class="white-panel">
+    <button class="add-btn" bindtap="createNewMatch">➕ 新建比赛记录</button>
+
+    <view class="match-history">
+      <view class="history-title">过往比赛记录</view>
+      
+      <view class="match-list" wx:if="{{matchList.length > 0}}">
+        <view class="match-item" wx:for="{{matchList}}" wx:key="id" bindtap="goToTeam" data-id="{{item.id}}" data-title="{{item.title}}">
+          <view class="match-info">
+            <view class="match-title">{{item.title}}</view>
+            <view class="match-date"> 记录了 {{item.playerCount}} 名球员</view>
+          </view>
+          <view class="arrow">></view>
+        </view>
+      </view>
+      
+      <view class="empty-tip" wx:else>暂无比赛记录，请点击上方按钮新建</view>
+    </view>
+  </view>
+</view>

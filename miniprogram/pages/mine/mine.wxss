@@ -1,0 +1,274 @@
+page {
+  background-color: #f4f6f8;
+}
+
+.container {
+  width: 100%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 顶部绿色区域优化 */
+.header-section {
+  width: 100%;
+  height: 400rpx; /* 稍微加高一点，让空间更充裕 */
+  background-color: #e8dfdf;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80rpx; /* 往下移一点，视觉上更居中 */
+  box-sizing: border-box;
+}
+/* 头像外框优化 */
+.avatar-wrapper {
+  padding: 0;
+  width: 160rpx; /* 头像稍微放大 */
+  height: 160rpx;
+  border-radius: 50%;
+  background: #ffffff; 
+  border: 6rpx solid rgba(255, 255, 255, 0.9); /* 更明显的白色边框 */
+  box-shadow: 0 8rpx 16rpx rgba(0, 0, 0, 0.15); /* 增加立体阴影 */
+  margin-bottom: 24rpx; /* 头像和昵称之间拉开一点距离 */
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+/* 昵称输入框优化：变成一个半透明的胶囊铭牌 */
+.nickname-input {
+  font-size: 34rpx;
+  color: #e6dddd;
+  text-align: center;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.2); /* 半透明白色底色 */
+  padding: 12rpx 0rpx; /* 增加内边距 */
+  border-radius: 40rpx; /* 变成圆角胶囊形状 */
+  min-width: 200rpx;
+}
+
+.avatar-wrapper {
+  padding: 0;
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background: none;
+  border: 4rpx solid rgba(255, 255, 255, 0.4);
+}
+
+.avatar-wrapper::after {
+  border: none;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.nickname-input {
+  margin-top: 20rpx;
+  font-size: 36rpx;
+  color: #ffffff;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* 档案卡片 */
+.profile-card {
+  width: 90%;
+  margin: -60rpx auto 40rpx; /* 负边距实现悬浮效果 */
+  background: #b7e8d2;
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.05);
+  padding: 30rpx;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2rpx solid #eee;
+  padding-bottom: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.card-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+  border-left: 8rpx solid #4CAF50;
+  padding-left: 16rpx;
+}
+
+.card-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-btn {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 30rpx;
+}
+
+.edit-btn {
+  background-color: #e8f5e9;
+  color: #4CAF50;
+}
+
+.export-btn {
+  background-color: #4CAF50;
+  color: #ffffff;
+}
+
+/* 档案数据网格 */
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.stat-item {
+  width: 47%;
+  background: #fafafa;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #888;
+  margin-bottom: 10rpx;
+}
+
+.stat-value {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 弹窗样式 */
+.modal-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: #fff;
+  width: 80%;
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  font-size: 28rpx;
+}
+
+.input-group text {
+  width: 100rpx;
+  color: #666;
+}
+
+.input-group input {
+  flex: 1;
+  border: 2rpx solid #eee;
+  padding: 10rpx;
+  border-radius: 8rpx;
+}
+
+.modal-btns {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 40rpx;
+}
+
+.cancel-btn, .confirm-btn {
+  width: 40%;
+  text-align: center;
+  padding: 15rpx 0;
+  border-radius: 10rpx;
+  font-size: 30rpx;
+}
+
+.cancel-btn {
+  background: #f1f1f1;
+  color: #666;
+}
+
+.confirm-btn {
+  background: #4CAF50;
+  color: #fff;
+}
+/* 改造微信的 button 样式，让它透明且没有边框，用来包裹头像 */
+.avatar-wrapper {
+  padding: 0;
+  margin: 0;
+  width: 130rpx;
+  height: 130rpx;
+  border-radius: 16rpx;
+  background: none;
+  position: relative;
+}
+.avatar-wrapper::after { border: none; } /* 去掉 button 默认边框 */
+
+.avatar { width: 130rpx; height: 130rpx; border-radius: 16rpx; background-color: #e0f4ea; }
+
+/* 头像右下角的编辑小图标 */
+.edit-badge {
+  position: absolute;
+  right: -10rpx;
+  bottom: -10rpx;
+  background: #ffffff;
+  border-radius: 50%;
+  font-size: 24rpx;
+  padding: 4rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0,0,0,0.1);
+}
+
+.info-box { flex: 1; margin-left: 30rpx; display: flex; flex-direction: column; justify-content: center; }
+
+/* 昵称输入框样式 */
+.nickname-input {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+  margin-bottom: 10rpx;
+  height: 60rpx; /* 给输入框足够的高度 */
+}
+
+.sub-info { font-size: 28rpx; color: #4a5c53; }
+
+/* --- 菜单列表区域 --- */
+.menu-group { background-color: #ffffff; margin-bottom: 16rpx; }
+.menu-item { display: flex; justify-content: space-between; align-items: center; padding: 36rpx 40rpx; border-bottom: 1rpx solid #f0f0f0; }
+.no-border { border-bottom: none; }
+.menu-item:active { background-color: #ececec; }
+.menu-left { display: flex; align-items: center; }
+.icon { font-size: 40rpx; margin-right: 30rpx; width: 44rpx; text-align: center; }
+.menu-text { font-size: 32rpx; color: #333333; }
+.arrow { font-size: 36rpx; color: #b2b2b2; font-family: consolas; }

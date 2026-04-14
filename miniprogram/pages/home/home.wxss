@@ -1,0 +1,111 @@
+/* pages/index/index.wxss */page {
+  background-color: #ffffff; /* 确保最底层是白色 */
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- 顶部绿色区域 --- */
+.header-section {
+  background-color: #b7e8d2; /* 模仿图中的薄荷绿 */
+  height: 330rpx; /* 给得高一点，留给下方重叠 */
+  margin-top: -50rpx;
+  padding: 5rpx 80rpx 0;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  border-radius: 24rpx;
+}
+
+.greeting-box {
+  margin-top: 60rpx;
+  z-index: 2;
+}
+
+.title {
+  font-size: 60rpx;
+  color: #1a1a1a;
+  font-weight: 500;
+  margin-bottom: 20rpx;
+  letter-spacing: 2rpx;
+}
+
+.subtitle {
+  font-size: 38rpx;
+  color: #4a5c53; /* 深绿灰色 */
+}
+
+
+/* --- 底部白色上浮面板 --- */
+.white-panel {
+  background-color: #ffffff;
+  border-radius: 40rpx 40rpx 0 0; /* 只要左上和右上圆角 */
+  margin-top: -70rpx; /* 核心技巧：负边距向上偏移，盖住绿色背景 */
+  padding: 60rpx 30rpx;
+  flex: 1; /* 占据屏幕剩余高度 */
+  z-index: 3;
+  position: relative;
+}
+
+/* --- 卡片通用样式 --- */
+.action-card {
+  display: flex;
+  align-items: center;
+  padding: 50rpx 40rpx;
+  border-radius: 24rpx;
+  margin-bottom: 40rpx;
+  transition: opacity 0.2s; /* 点击反馈动画 */
+}
+
+.action-card:active {
+  opacity: 0.7; /* 点击时变暗 */
+}
+
+/* 蓝色卡片背景 */
+.blue-card {
+  background-color: #eef2ff;
+}
+
+/* 黄色卡片背景 */
+.yellow-card {
+  background-color: #fff9e6;
+}
+
+/* 粉卡片背景 */
+.pink-card {
+  background-color: #ffe6f0;
+}
+
+/* 卡片左侧图标 */
+.card-icon {
+  width: 100rpx;
+  height: 100rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 40rpx;
+}
+
+.emoji {
+  font-size: 80rpx;
+}
+
+/* 卡片右侧文字 */
+.card-text {
+  flex: 1;
+}
+
+.card-title {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.card-desc {
+  font-size: 26rpx;
+  color: #888888;
+}

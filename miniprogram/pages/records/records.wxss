@@ -1,0 +1,182 @@
+page { background-color: #ffffff; font-family: -apple-system, sans-serif; }
+.container { min-height: 100vh; display: flex; flex-direction: column; width: 100%; padding: 0; box-sizing: border-box; }
+
+.header-section { 
+background-color: #b7e8d2; 
+height: 260rpx; 
+padding: 40rpx 50rpx 0; 
+display: flex; 
+justify-content: space-between; 
+position: relative; 
+border-radius: 24rpx;
+margin-top: 40rpx;
+}
+
+
+
+.greeting-box { margin-top: 20rpx; z-index: 2; }
+.title { font-size: 50rpx; color: #1a1a1a; font-weight: bold; margin-bottom: 16rpx; }
+.subtitle { font-size: 28rpx; color: #4a5c53; }
+.header-icon { font-size: 160rpx; position: absolute; right: 40rpx; bottom: 80rpx; opacity: 0.8;}
+
+.white-panel { background-color: #ffffff; border-radius: 40rpx 40rpx 0 0; margin-top: -60rpx; flex: 1; z-index: 3; position: relative; box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.03); padding: 40rpx; }
+
+.record-form { background: #fafcfa; border: 2rpx solid #eef5f1; border-radius: 20rpx; padding: 30rpx; margin-bottom: 40rpx; }
+.form-title { font-size: 32rpx; font-weight: bold; color: #2ea169; margin-bottom: 24rpx; border-bottom: 2rpx solid #eef5f1; padding-bottom: 16rpx;}
+
+.input-row { display: flex; align-items: center; margin-bottom: 24rpx; }
+.label { width: 140rpx; font-size: 28rpx; color: #4a5c53; font-weight: bold; }
+.input-row input { flex: 1; padding: 12rpx 20rpx; border: 2rpx solid #e2e8f0; border-radius: 12rpx; font-size: 28rpx; background: #fff; }
+
+/* ================= 新增：局数选择器样式 ================= */
+.inning-selector { flex: 1; display: flex; align-items: center; gap: 20rpx; }
+.inning-selector input { width: 120rpx; text-align: center; }
+.half-toggle { display: flex; background: #f0f4f2; border-radius: 12rpx; overflow: hidden; border: 2rpx solid #e2e8f0;}
+.half-btn { padding: 12rpx 40rpx; font-size: 28rpx; color: #718096; transition: all 0.2s; }
+.half-btn.active { background: #2ea169; color: #fff; font-weight: bold; }
+
+.result-row { align-items: flex-start; }
+.result-grid { flex: 1; display: flex; flex-wrap: wrap; gap: 16rpx; }
+.result-btn { padding: 12rpx 20rpx; font-size: 24rpx; background: #f0f4f2; color: #4a5c53; border-radius: 8rpx; border: 2rpx solid transparent; transition: all 0.2s;}
+.result-btn.active { background: #eaf5ef; color: #2ea169; border-color: #2ea169; font-weight: bold; }
+
+.btn-save { background: #2ea169; color: #fff; border-radius: 40rpx; font-size: 30rpx; margin-top: 20rpx; }
+.btn-save:active { background: #248253; }
+.error-msg { color: #ff4d4f; font-size: 24rpx; text-align: center; margin-top: 10rpx; }
+
+.history-title { font-size: 32rpx; font-weight: bold; color: #1a1a1a; margin-bottom: 20rpx; }
+.history-list { display: flex; flex-direction: column; gap: 20rpx; }
+.history-item { display: flex; justify-content: space-between; align-items: center; padding: 24rpx; background: #fff; border: 2rpx solid #f0f4f2; border-radius: 16rpx; box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.02); }
+.item-left { display: flex; align-items: center; gap: 20rpx; }
+.inning-tag { background: #eef2ff; color: #5c6bc0; font-size: 24rpx; padding: 6rpx 12rpx; border-radius: 8rpx; font-weight: bold; }
+.batter-name { font-size: 30rpx; font-weight: bold; color: #333; }
+
+.item-right { display: flex; align-items: center; gap: 20rpx; }
+
+
+/* --- 历史流水记录列表项 --- */
+.history-item { 
+  display: flex; 
+  align-items: center; 
+  padding: 24rpx; 
+  background: #fff; 
+  border: 2rpx solid #f0f4f2; 
+  border-radius: 16rpx; 
+  box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.02); 
+}
+
+/* 左侧：固定宽度，保证上下行对齐 */
+.item-left { 
+  width: 160rpx; 
+  display: flex; 
+  align-items: center; 
+  gap: 16rpx; 
+}
+.inning-tag { background: #eef2ff; color: #5c6bc0; font-size: 24rpx; padding: 6rpx 12rpx; border-radius: 8rpx; font-weight: bold; }
+.batter-name { font-size: 30rpx; font-weight: bold; color: #333; }
+
+/* 中间：自适应撑开并强制内容居中 */
+.item-center { 
+  flex: 1; 
+  display: flex; 
+  justify-content: center; 
+}
+
+/* 右侧：删除按钮靠右 */
+.item-right { 
+  width: 100rpx; 
+  display: flex; 
+  justify-content: flex-end; 
+}
+
+/* ================= 重点修改：删除按钮颜色 ================= */
+.del-btn { 
+  color: #a0aec0; /* 【修改颜色】换成低调的高级灰蓝色，不再刺眼 */
+  font-size: 26rpx; 
+  padding: 10rpx; 
+}
+.del-btn:active { color: #718096; } /* 点击时稍微变深一点 */
+
+/* 标签颜色保持不变 */
+.tag-good { background: #eaf5ef; color: #2ea169; font-size: 26rpx; padding: 8rpx 16rpx; border-radius: 8rpx; font-weight: bold; }
+.tag-bad { background: #fff1f0; color: #ff4d4f; font-size: 26rpx; padding: 8rpx 16rpx; border-radius: 8rpx; font-weight: bold; }
+.tag-neutral { background: #f7fafc; color: #718096; font-size: 26rpx; padding: 8rpx 16rpx; border-radius: 8rpx; font-weight: bold; border: 2rpx solid #e2e8f0;}
+
+/* --- 经典文字版记录样式 --- */
+.classic-record {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: #fdfdfd;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  border-left: 6rpx solid #e2e8f0;
+}
+
+/* --- 经典文字版记录样式 --- */
+.classic-record {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: #fdfdfd;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  border-left: 6rpx solid #e2e8f0;
+  border-right: 6rpx solid #e2e8f0;
+}
+
+/* 红色字迹（好结果：上垒/安打/保送） */
+.text-good { border-left-color: #ff4d4f; border-right-color: #ff4d4f; }
+.text-good .record-desc { color: #ff4d4f; font-size: 26rpx; letter-spacing: 2rpx; }
+
+/* 蓝色字迹（坏结果：出局/三振） */
+.text-bad { border-left-color: #5c6bc0; border-right-color: #5c6bc0; }
+.text-bad .record-desc { color: #5c6bc0; font-size: 26rpx; letter-spacing: 2rpx; }
+
+/* ================= 补充：深灰色字迹（中性结果：牺牲/野手选择） ================= */
+.text-neutral { border-left-color: #718096; border-right-color: #718096; }
+.text-neutral .record-desc { color: #718096; font-size: 26rpx; letter-spacing: 2rpx; }
+
+/* --- 新增：击球员同行棒次输入框 --- */
+.batter-inputs { flex: 1; display: flex; gap: 16rpx; }
+.order-input { width: 100rpx; text-align: center; }
+.name-input { flex: 1; }
+
+/* --- 导出区域样式 (复用team的) --- */
+.export-section { margin-top: 60rpx; border-top: 2rpx dashed #e2e8f0; padding-top: 40rpx; }
+.export-title { font-size: 28rpx; font-weight: bold; color: #718096; margin-bottom: 20rpx; text-align: center;}
+.btn-export-excel { background: #eaf5ef; color: #2ea169; border: 2rpx solid #2ea169; border-radius: 40rpx; font-size: 30rpx; font-weight: bold;}
+.btn-export-excel:active { background: #b7e8d2; }
+.export-tip { font-size: 22rpx; color: #a0aec0; text-align: center; margin-top: 20rpx; padding: 0 20rpx; line-height: 1.5;}
+
+/* --- 稍微调整一下列表的左侧，防挤压 --- */
+.item-left { width: 180rpx; display: flex; align-items: center; gap: 16rpx; }
+.classic-record { display: flex; align-items: center; justify-content: center; gap: 16rpx; }
+.text-good .record-symbol { color: #ff4d4f; font-family: 'Courier New', Courier, monospace; font-weight: bold; font-size: 32rpx; }
+.text-good .record-desc { color: #ff4d4f; font-size: 28rpx; font-weight: bold; letter-spacing: 2rpx; }
+.text-bad .record-symbol { color: #5c6bc0; font-family: 'Courier New', Courier, monospace; font-weight: bold; font-size: 32rpx; }
+.text-bad .record-desc { color: #5c6bc0; font-size: 28rpx; font-weight: bold; letter-spacing: 2rpx; }
+.text-neutral .record-symbol { color: #718096; font-family: 'Courier New', Courier, monospace; font-weight: bold; font-size: 32rpx; }
+.text-neutral .record-desc { color: #718096; font-size: 28rpx; font-weight: bold; letter-spacing: 2rpx; }
+
+/* 返回顶部按钮样式 */
+.back-to-top {
+  position: fixed;
+  right: 40rpx;
+  bottom: 80rpx;
+  width: 80rpx;
+  height: 80rpx;
+  background-color: #2ea169; /* 匹配我们系统的薄荷绿/草地绿主题 */
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+  z-index: 999; /* 确保它飘在最上层，不被其他卡片盖住 */
+}
+
+.top-icon {
+  font-size: 40rpx;
+  font-weight: bold;
+}

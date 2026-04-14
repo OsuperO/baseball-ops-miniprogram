@@ -1,0 +1,94 @@
+<view class="container">
+  <!-- 顶部绿色背景区域 -->
+  <view class="header-section">
+    <button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+      <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+    </button>
+    <!-- 优化后的昵称输入，增加 blur 和 enter 事件保障兼容性 -->
+    <input type="nickname" class="nickname-input" placeholder="点击设置昵称" value="{{userInfo.nickName}}" bindblur="onInputNickname" bindconfirm="onInputNickname" />
+  </view>
+
+  <!-- 个人成绩记录卡片 -->
+  <view class="profile-card">
+    <view class="card-header">
+      <view class="card-title">棒球档案</view>
+      <view class="card-actions">
+        <view class="action-btn edit-btn" bindtap="openEditModal">修改</view>
+        <view class="action-btn export-btn" bindtap="exportImage">导出图片</view>
+      </view>
+    </view>
+    
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-label">OPS</text>
+        <text class="stat-value highlight">{{playerStats.ops || '0.000'}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">最高球速</text>
+        <text class="stat-value">{{playerStats.speed || '-'}} km/h</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">投打习惯</text>
+        <text class="stat-value">{{playerStats.habit || '-'}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">守备位置</text>
+        <text class="stat-value">{{playerStats.position || '-'}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">所属球队</text>
+        <text class="stat-value">{{playerStats.team || '-'}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">背号</text>
+        <text class="stat-value">{{playerStats.number || '-'}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">球龄</text>
+        <text class="stat-value">{{playerStats.years || '-'}} 年</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 修改数据的悬浮弹窗 -->
+  <view class="modal-mask" wx:if="{{isEditing}}">
+    <view class="modal-content">
+      <view class="modal-title">修改棒球档案</view>
+      <view class="input-group">
+        <text>OPS：</text>
+        <input data-field="ops" value="{{editStats.ops}}" bindinput="onStatInput" placeholder="例如: 0.850" />
+      </view>
+      <view class="input-group">
+        <text>球速：</text>
+        <input data-field="speed" value="{{editStats.speed}}" bindinput="onStatInput" placeholder="例如: 120" type="number" />
+      </view>
+      <view class="input-group">
+        <text>投打：</text>
+        <input data-field="habit" value="{{editStats.habit}}" bindinput="onStatInput" placeholder="例如: 右投左打" />
+      </view>
+      <view class="input-group">
+        <text>守位：</text>
+        <input data-field="position" value="{{editStats.position}}" bindinput="onStatInput" placeholder="例如: 游击手(SS)" />
+      </view>
+      <view class="input-group">
+        <text>球队：</text>
+        <input data-field="team" value="{{editStats.team}}" bindinput="onStatInput" placeholder="例如: 猛虎队" />
+      </view>
+      <view class="input-group">
+        <text>背号：</text>
+        <input data-field="number" value="{{editStats.number}}" bindinput="onStatInput" placeholder="例如: 99" type="number" />
+      </view>
+      <view class="input-group">
+        <text>球龄：</text>
+        <input data-field="years" value="{{editStats.years}}" bindinput="onStatInput" placeholder="例如: 5" type="number" />
+      </view>
+      <view class="modal-btns">
+        <view class="cancel-btn" bindtap="closeEditModal">取消</view>
+        <view class="confirm-btn" bindtap="saveStats">保存</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 用于生成海报的隐藏画布，放大了尺寸以装下所有卡片 -->
+  <canvas canvas-id="shareCanvas" style="width: 400px; height: 700px; position: absolute; left: -9999px;"></canvas>
+</view>

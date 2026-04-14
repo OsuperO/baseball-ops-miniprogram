@@ -1,0 +1,46 @@
+page { background-color: #ffffff; font-family: -apple-system, sans-serif; }
+.container { min-height: 100vh; display: flex; flex-direction: column; width: 100%; padding: 0; box-sizing: border-box; }
+.header-section { margin-top: 40rpx; background-color: #b7e8d2; height: 260rpx; padding: 40rpx 50rpx 0; display: flex; justify-content: space-between; position: relative;  border-radius: 24rpx;}
+.greeting-box { margin-top: 20rpx; z-index: 2; }
+.title { font-size: 50rpx; color: #1a1a1a; font-weight: bold; margin-bottom: 16rpx; }
+.subtitle { font-size: 28rpx; color: #4a5c53; }
+.header-icon { font-size: 160rpx; position: absolute; right: 40rpx; bottom: 80rpx; opacity: 0.8;}
+
+.white-panel { background-color: #ffffff; border-radius: 40rpx 40rpx 0 0; margin-top: -60rpx; flex: 1; z-index: 3; position: relative; box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.03); padding: 40rpx; }
+.add-btn { background: #2ea169; color: #fff; border-radius: 40rpx; font-size: 32rpx; margin-bottom: 40rpx; box-shadow: 0 6rpx 12rpx rgba(46,161,105,0.2); }
+.add-btn:active { background: #248253; }
+
+.history-title { font-size: 32rpx; font-weight: bold; color: #1a1a1a; margin-bottom: 20rpx; padding-left: 10rpx; border-left: 8rpx solid #2ea169;}
+.match-item { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  /* 【重点修改】：上下内边距加大到36rpx，让卡片看起来更高、更舒展 */
+  padding: 36rpx 50rpx; 
+  background: #fafcfa; 
+  border: 2rpx solid #eef5f1; 
+  border-radius: 20rpx; /* 圆角改大一点 */
+  margin-bottom: 24rpx; 
+  transition: all 0.2s;}
+.match-item:active { background: #eaf5ef; }
+.match-title { 
+  font-size: 34rpx; /* 标题稍微放大 */
+  font-weight: bold; 
+  color: #333; 
+  margin-bottom: 12rpx; /* 标题和下面灰字的距离拉开，避免拥挤 */}
+.match-date { 
+  font-size: 26rpx; /* 灰字稍微放大 */
+  color: #888; }
+.arrow { width: 40rpx; /* 给箭头一个固定的宽度领地 */
+  text-align: right; /* 让箭头靠最右边 */
+  color: #b2b2b2; 
+  font-family: consolas, sans-serif; 
+  font-size: 36rpx; 
+  flex-shrink: 0; /* 【重点】这句是防挤压神器！不管左边字多长，箭头这个容器绝不被压缩 */
+}
+.empty-tip { text-align: center; padding: 60rpx; color: #a0aec0; font-size: 28rpx; }
+/* 左侧标题和副标题的容器 */
+.match-info {
+  flex: 1; /* 占据除箭头外的所有可用空间 */
+  padding-right: 40rpx; /* 【重点】在文字和右侧箭头之间强行隔开一段距离，防止重叠 */
+}

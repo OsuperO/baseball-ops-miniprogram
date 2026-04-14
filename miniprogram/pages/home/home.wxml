@@ -1,0 +1,50 @@
+<view class="container">
+  
+  <!-- 顶部绿色背景与欢迎语 -->
+  <view class="header-section">
+    <view class="greeting-box">
+      <view class="title">HiHi！</view>
+      <view class="subtitle">欢迎来到棒球的世界~~</view>
+    </view>
+  </view>
+
+  <!-- 底部白色上浮面板 -->
+  <view class="white-panel">
+    
+    <!-- 卡片 1：蓝色 -->
+    <view class="action-card blue-card" bindtap="onClickApply">
+      <view class="card-icon">
+        <!-- 实际开发中可以换成 <image src="..."></image> -->
+        <text class="emoji">📝</text> 
+      </view>
+      <view class="card-text">
+        <view class="card-title">计算OPS</view>
+        <view class="card-desc">输入记录即可得出结果</view>
+      </view>
+    </view>
+
+    <!-- 卡片 2：黄色 -->
+    <view class="action-card yellow-card" bindtap="onClickList">
+      <view class="card-icon">
+        <text class="emoji">📜</text>
+      </view>
+      <view class="card-text">
+        <view class="card-title">球队OPS</view>
+        <view class="card-desc">记录全队打击数据并排序</view>
+      </view>
+    </view>
+
+    <!-- 卡片 2：黄色 -->
+    <view class="action-card pink-card" bindtap="onClickRecords">
+      <view class="card-icon">
+        <text class="emoji">📒</text>
+      </view>
+      <view class="card-text">
+        <view class="card-title">比赛记录</view>
+        <view class="card-desc">记录棒次&投球数据</view>
+      </view>
+    </view>
+
+  </view>
+
+</view>

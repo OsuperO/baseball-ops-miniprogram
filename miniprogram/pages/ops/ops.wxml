@@ -1,0 +1,30 @@
+<view class="container">
+  <!-- 顶部绿色背景 -->
+  <view class="header-section">
+    <view class="greeting-box">
+      <view class="title">OPS 计算</view>
+      <view class="subtitle">单次计算击球员打击指数</view>
+    </view>
+
+  </view>
+
+  <!-- 底部白色面板 -->
+  <view class="white-panel">
+    <view class="calculator">
+      <view class="input-group" wx:for="{{fields}}" wx:key="field">
+        <text class="label">{{item.label}}:</text>
+        <input type="{{item.type}}" data-form="single" data-field="{{item.field}}" bindinput="handleInput" placeholder="{{item.placeholder}}" value="{{single[item.field] === 0 ? '' : single[item.field]}}" />
+      </view>
+
+      <button class="calc-btn" bindtap="calcSingleOPS">计算 OPS</button>
+      <view class="error-msg" wx:if="{{single.error}}">{{single.error}}</view>
+
+      <view class="result-box" wx:if="{{single.showResult}}">
+        <view class="res-item">上垒率 (OBP): <text class="bold">{{single.obp}}</text></view>
+        <view class="res-item">长打率 (SLG): <text class="bold">{{single.slg}}</text></view>
+        <view class="res-item">整体攻击指数 (OPS):</view>
+        <view class="highlight">{{single.ops}}</view>
+      </view>
+    </view>
+  </view>
+</view>
